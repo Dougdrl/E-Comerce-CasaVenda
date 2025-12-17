@@ -1,0 +1,268 @@
+/* =========================
+   VARIÁVEIS (DESIGN SYSTEM)
+========================= */
+:root {
+    --cor-primaria: #0a66c2;
+    --cor-secundaria: #084b8a;
+    --cor-fundo: #4b3c3c;
+    --cor-fundo-secao: #868686;
+    --cor-texto: #ffffff;
+    --cor-whatsapp: #25d366;
+
+    --fonte-principal: 'Poppins', sans-serif;
+}
+
+/* =========================
+   RESET E BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--fonte-principal);
+}
+
+body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* =========================
+   ESTILOS GLOBAIS
+========================= */
+section {
+    padding: 80px 10%;
+}
+
+.section {
+    padding: 80px 10%;
+}
+
+h1, h2 {
+    font-weight: 600;
+}
+
+p {
+    font-weight: 400;
+}
+
+/* =========================
+   TÍTULOS E TEXTOS (REUTILIZÁVEIS)
+========================= */
+.titulo-principal {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.titulo-secao {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.texto {
+    font-size: 1rem;
+}
+
+.texto-destaque {
+    font-weight: 600;
+}
+
+/* =========================
+   COMPONENTES
+========================= */
+
+/* Botão base */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--cor-primaria);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--cor-secundaria);
+}
+
+/* Variação WhatsApp */
+.btn.whatsapp {
+    background: var(--cor-whatsapp);
+}
+
+/* =========================
+   HERO (CAPA)
+========================= */
+.hero {
+    height: 90vh;
+    background: url('../images/casa1.jpg') center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    color: #ffffff;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   SOBRE O IMÓVEL
+========================= */
+.section-sobre p {
+    max-width: 700px;
+}
+
+/* Grid de informações */
+.info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.info div {
+    background: var(--cor-fundo-secao);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* =========================
+   GALERIA
+========================= */
+.section-galeria {
+    background: var(--cor-fundo-secao);
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+/* =========================
+   CONTATO
+========================= */
+.section-contato {
+    text-align: center;
+}
+
+.section-contato p {
+    margin-bottom: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   RESPONSIVIDADE (MOBILE)
+========================= */
+@media (max-width: 768px) {
+
+    /* HERO */
+    .hero {
+        height: auto;
+        padding: 60px 5%;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .titulo-principal {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    /* SEÇÕES */
+    section,
+    .section {
+        padding: 60px 5%;
+    }
+
+    .titulo-secao {
+        font-size: 1.6rem;
+    }
+
+    /* GRIDS */
+    .info,
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* BOTÕES */
+    .btn {
+        width: 100%;
+        padding: 15px;
+        font-size: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+        font-size: 0.85rem;
+    }
+}
+/* =========================
+   CARROSSEL
+========================= */
+.carousel {
+    position: relative;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+
+.carousel-track {
+    display: flex;
+    will-change: transform;
+}
+
+.carousel-track img {
+    width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.carousel-track img {
+    transition: transform 0.4s ease;
+}
+
+.carousel-track img:active {
+    transform: scale(0.98);
+}
+
+/* Botões */
+.carousel-btn {
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
